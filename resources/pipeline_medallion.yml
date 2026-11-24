@@ -10,5 +10,12 @@ resources:
       libraries:
         - file:
             path: ../src/pipelines/bronze/bronze_spotify.py
+        - file:
+            path: ../src/pipelines/silver/silver_plays.py
+        - file:
+            path: ../src/pipelines/silver/silver_playlists.py
+        - file:
+            path: ../src/pipelines/gold/gold_metrics.py
       configuration:
         landing_path: /Volumes/${var.catalog}/raw/landing
+        time_zone: Europe/Madrid
