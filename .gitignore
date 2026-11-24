@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.env
+.venv/
+__pycache__/
+*.pyc
+.databricks/
+.pytest_cache/
+.ruff_cache/
