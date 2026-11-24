@@ -5,7 +5,6 @@ Pipeline de datos de extremo a extremo que convierte mi historial de escucha de 
 **[Ver el dashboard](https://istoo11.github.io/Proyecto_DP-750/)**
 
 ![Dashboard](docs/preview.png)
-![Información Extra](docs/preview1.png)
 
 ## Stack
 
