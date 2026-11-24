@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-11-24T11:40:04.568094+00:00",
+  "kpis": {
+    "total_plays": 50,
+    "total_minutes": 172.5,
+    "distinct_artists": 34,
+    "discovery_rate": 0.96
+  },
+  "by_hour": [
+    {
+      "hour": 7,
+      "time_slot": "morning",
+      "n_plays": 3,
+      "minutes_listened": 14.0
+    },
+    {
+      "hour": 8,
+      "time_slot": "morning",
+      "n_plays": 8,
+      "minutes_listened": 33.1
+    },
+    {
+      "hour": 9,
+      "time_slot": "morning",
+      "n_plays": 2,
+      "minutes_listened": 5.6
+    },
+    {
+      "hour": 10,
+      "time_slot": "morning",
+      "n_plays": 1,
+      "minutes_listened": 3.3
+    },
+    {
+      "hour": 21,
+      "time_slot": "evening",
+      "n_plays": 11,
+      "minutes_listened": 36.9
+    },
+    {
+      "hour": 22,
+      "time_slot": "evening",
+      "n_plays": 18,
+      "minutes_listened": 56.0
+    },
+    {
+      "hour": 23,
+      "time_slot": "evening",
+      "n_plays": 7,
+      "minutes_listened": 23.6
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-11-23",
+      "n_plays": 36,
+      "n_discovery_plays": 36,
+      "n_repeat_plays": 0,
+      "minutes_listened": 116.46
+    },
+    {
+      "date": "2026-11-24",
+      "n_plays": 14,
+      "n_discovery_plays": 12,
+      "n_repeat_plays": 2,
+      "minutes_listened": 56.0
+    }
+  ],
+  "top_artists": [
+    {
+      "rank": 1,
+      "artist_name": "Alejandro Sanz",
+      "n_plays": 4,
+      "minutes_listened": 22.47
+    },
+    {
+      "rank": 2,
+      "artist_name": "Quevedo",
+      "n_plays": 6,
+      "minutes_listened": 18.83
+    },
+    {
+      "rank": 3,
+      "artist_name": "Lucho RK",
+      "n_plays": 5,
+      "minutes_listened": 14.18
+    },
+    {
+      "rank": 4,
+      "artist_name": "Clarent",
+      "n_plays": 2,
+      "minutes_listened": 8.39
+    },
+    {
+      "rank": 5,
+      "artist_name": "Dani Fernández",
+      "n_plays": 2,
+      "minutes_listened": 7.01
+    },
+    {
+      "rank": 6,
+      "artist_name": "Shakira",
+      "n_plays": 2,
+      "minutes_listened": 6.96
+    },
+    {
+      "rank": 7,
+      "artist_name": "Lola Indigo",
+      "n_plays": 2,
+      "minutes_listened": 5.97
+    },
+    {
+      "rank": 8,
+      "artist_name": "LIT killah",
+      "n_plays": 1,
+      "minutes_listened": 5.63
+    },
+    {
+      "rank": 9,
+      "artist_name": "Jay Wheeler",
+      "n_plays": 1,
+      "minutes_listened": 4.31
+    },
+    {
+      "rank": 10,
+      "artist_name": "Amaia Montero",
+      "n_plays": 1,
+      "minutes_listened": 4.28
+    }
+  ]
+}

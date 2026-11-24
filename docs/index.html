@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lakehouse de Escuchas en Spotify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Cuándo escucho y a quién</h1>
+  <p class="sub">Mi historial de Spotify, procesado con Databricks Lakeflow (Bronze, Silver, Gold). <span id="stamp"></span></p>
+
+  <section>
+    <h2>Reproducciones por hora del día (hora de Madrid)</h2>
+    <div class="box"><canvas id="hours" role="img" aria-label="Gráfico de barras de reproducciones por hora"></canvas></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <div class="two">
+    <section>
+      <h2>Artistas principales por minutos</h2>
+      <div class="box short"><canvas id="artists" role="img" aria-label="Artistas principales por minutos escuchados"></canvas></div>
+    </section>
+    <section>
+      <h2>Canciones nuevas frente a repetidas, por día</h2>
+      <div class="box short"><canvas id="daily" role="img" aria-label="Reproducciones diarias divididas en canciones nuevas y repetidas"></canvas></div>
+    </section>
+  </div>
+
+  <footer>Los minutos corresponden a la duración de cada canción, ya que Spotify no informa cuánto tiempo se escuchó realmente. Una reproducción cuenta como canción nueva la primera vez que aparece en mi historial.</footer>
+</main>
+</body>
+</html>
