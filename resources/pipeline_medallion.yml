@@ -1,0 +1,14 @@
+resources:
+  pipelines:
+    spotify_medallion:
+      name: spotify_medallion_pipeline
+      catalog: ${var.catalog}
+      schema: bronze 
+      serverless: true
+      continuous: false
+      channel: CURRENT
+      libraries:
+        - file:
+            path: ../src/pipelines/bronze/bronze_spotify.py
+      configuration:
+        landing_path: /Volumes/${var.catalog}/raw/landing

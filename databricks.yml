@@ -1,0 +1,15 @@
+bundle:
+  name: spotify_listening_lakehouse
+
+variables:
+  catalog:
+    description: Catálogo de Unity Catalog donde viven todos los objetos
+    default: spotify_lakehouse
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
