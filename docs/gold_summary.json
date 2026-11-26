@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-25T22:15:35.580420+00:00",
+  "generated_at": "2026-11-26T06:25:39.916655+00:00",
   "kpis": {
-    "total_plays": 100,
-    "total_minutes": 325.8,
-    "distinct_artists": 50,
-    "discovery_rate": 0.9
+    "total_plays": 150,
+    "total_minutes": 491.5,
+    "distinct_artists": 71,
+    "discovery_rate": 0.9333
   },
   "by_hour": [
     {
@@ -44,22 +44,28 @@
       "minutes_listened": 2.7
     },
     {
+      "hour": 17,
+      "time_slot": "afternoon",
+      "n_plays": 9,
+      "minutes_listened": 31.8
+    },
+    {
       "hour": 18,
       "time_slot": "evening",
-      "n_plays": 13,
-      "minutes_listened": 41.4
+      "n_plays": 31,
+      "minutes_listened": 104.8
     },
     {
       "hour": 19,
       "time_slot": "evening",
-      "n_plays": 12,
-      "minutes_listened": 33.0
+      "n_plays": 32,
+      "minutes_listened": 94.0
     },
     {
       "hour": 20,
       "time_slot": "evening",
-      "n_plays": 6,
-      "minutes_listened": 21.5
+      "n_plays": 9,
+      "minutes_listened": 30.9
     },
     {
       "hour": 21,
@@ -97,10 +103,10 @@
     },
     {
       "date": "2026-11-25",
-      "n_plays": 12,
-      "n_discovery_plays": 10,
+      "n_plays": 62,
+      "n_discovery_plays": 60,
       "n_repeat_plays": 2,
-      "minutes_listened": 35.02
+      "minutes_listened": 200.72
     }
   ],
   "top_artists": [
@@ -118,51 +124,51 @@
     },
     {
       "rank": 3,
-      "artist_name": "Alejandro Sanz",
-      "n_plays": 4,
-      "minutes_listened": 22.47
+      "artist_name": "Lola Indigo",
+      "n_plays": 11,
+      "minutes_listened": 35.24
     },
     {
       "rank": 4,
-      "artist_name": "Lola Indigo",
+      "artist_name": "Alejandro Sanz",
       "n_plays": 6,
-      "minutes_listened": 19.01
+      "minutes_listened": 31.97
     },
     {
       "rank": 5,
+      "artist_name": "Ana Mena",
+      "n_plays": 4,
+      "minutes_listened": 13.22
+    },
+    {
+      "rank": 6,
+      "artist_name": "NATHY PELUSO",
+      "n_plays": 4,
+      "minutes_listened": 12.39
+    },
+    {
+      "rank": 7,
       "artist_name": "Jay Wheeler",
       "n_plays": 3,
       "minutes_listened": 11.93
     },
     {
-      "rank": 6,
-      "artist_name": "Shakira",
-      "n_plays": 3,
-      "minutes_listened": 10.68
-    },
-    {
-      "rank": 7,
-      "artist_name": "Clarent",
-      "n_plays": 2,
-      "minutes_listened": 8.39
-    },
-    {
       "rank": 8,
       "artist_name": "Dani Fernández",
-      "n_plays": 2,
-      "minutes_listened": 7.01
+      "n_plays": 3,
+      "minutes_listened": 11.6
     },
     {
       "rank": 9,
-      "artist_name": "Soge Culebra",
-      "n_plays": 2,
-      "minutes_listened": 6.33
+      "artist_name": "Chanel",
+      "n_plays": 4,
+      "minutes_listened": 10.82
     },
     {
       "rank": 10,
-      "artist_name": "Walls",
-      "n_plays": 2,
-      "minutes_listened": 5.74
+      "artist_name": "Shakira",
+      "n_plays": 3,
+      "minutes_listened": 10.68
     }
   ]
 }
