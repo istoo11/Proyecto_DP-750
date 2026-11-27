@@ -22,7 +22,24 @@ fetch('gold_summary.json')
 function draw(d) {
   Chart.defaults.color = color('mute');
   Chart.defaults.borderColor = color('line');
-  Chart.defaults.font.family = "'Bricolage Grotesque', system-ui, sans-serif";
+  Chart.defaults.font.family = "'JetBrains Mono', ui-monospace, monospace";
+  Chart.defaults.font.size = 11;
+
+  // Tooltips con estilo HUD
+  const tooltip = Chart.defaults.plugins.tooltip;
+  tooltip.backgroundColor = 'rgba(10, 15, 29, 0.95)';
+  tooltip.borderColor = color('accent');
+  tooltip.borderWidth = 1;
+  tooltip.titleColor = color('accent');
+  tooltip.bodyColor = color('ink');
+  tooltip.padding = 10;
+  tooltip.cornerRadius = 4;
+  tooltip.titleFont = { family: "'Orbitron', sans-serif", weight: '700' };
+
+  // Leyenda de Chart.js (gráfico diario)
+  Chart.defaults.plugins.legend.labels.color = color('mute');
+  Chart.defaults.plugins.legend.labels.boxWidth = 10;
+  Chart.defaults.plugins.legend.labels.boxHeight = 10;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     Chart.defaults.animation = false;
   }
@@ -50,7 +67,9 @@ function draw(d) {
       datasets: [{
         data: d.by_hour.map(h => h.n_plays),
         backgroundColor: d.by_hour.map(h => color(h.time_slot)),
-        borderRadius: 3
+        borderColor: d.by_hour.map(h => color(h.time_slot)),
+        borderWidth: 1,
+        borderRadius: 2
       }]
     },
     options: {
@@ -78,8 +97,10 @@ function draw(d) {
       labels: d.top_artists.map(a => a.artist_name),
       datasets: [{
         data: d.top_artists.map(a => a.minutes_listened),
-        backgroundColor: color('afternoon'),
-        borderRadius: 3
+        backgroundColor: color('cyan'),
+        borderColor: color('cyan'),
+        borderWidth: 1,
+        borderRadius: 2
       }]
     },
     options: {
@@ -94,7 +115,7 @@ function draw(d) {
         }
       },
       scales: {
-        x: { beginAtZero: true },
+        x: { beginAtZero: true, grid: { color: color('line') } },
         y: { grid: { display: false } }
       }
     }
@@ -105,7 +126,7 @@ function draw(d) {
     data: {
       labels: d.daily.map(r => r.date.slice(5)),
       datasets: [
-        { label: 'Canciones nuevas', data: d.daily.map(r => r.n_discovery_plays), backgroundColor: color('morning') },
+        { label: 'Canciones nuevas', data: d.daily.map(r => r.n_discovery_plays), backgroundColor: color('emerald') },
         { label: 'Repetidas', data: d.daily.map(r => r.n_repeat_plays), backgroundColor: color('repeat') }
       ]
     },
@@ -116,7 +137,7 @@ function draw(d) {
       },
       scales: {
         x: { stacked: true, grid: { display: false } },
-        y: { stacked: true, beginAtZero: true }
+        y: { stacked: true, beginAtZero: true, grid: { color: color('line') } }
       }
     }
   });

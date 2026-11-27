@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-11-26T06:25:39.916655+00:00",
+  "generated_at": "2026-11-27T08:44:51.094681+00:00",
   "kpis": {
-    "total_plays": 150,
-    "total_minutes": 491.5,
-    "distinct_artists": 71,
-    "discovery_rate": 0.9333
+    "total_plays": 205,
+    "total_minutes": 665.3,
+    "distinct_artists": 87,
+    "discovery_rate": 0.8927
   },
   "by_hour": [
     {
       "hour": 7,
       "time_slot": "morning",
-      "n_plays": 7,
-      "minutes_listened": 24.5
+      "n_plays": 11,
+      "minutes_listened": 36.3
     },
     {
       "hour": 8,
       "time_slot": "morning",
-      "n_plays": 16,
-      "minutes_listened": 57.6
+      "n_plays": 32,
+      "minutes_listened": 107.4
     },
     {
       "hour": 9,
@@ -40,38 +40,38 @@
     {
       "hour": 16,
       "time_slot": "afternoon",
-      "n_plays": 1,
-      "minutes_listened": 2.7
+      "n_plays": 7,
+      "minutes_listened": 21.9
     },
     {
       "hour": 17,
       "time_slot": "afternoon",
-      "n_plays": 9,
-      "minutes_listened": 31.8
+      "n_plays": 14,
+      "minutes_listened": 49.0
     },
     {
       "hour": 18,
       "time_slot": "evening",
-      "n_plays": 31,
-      "minutes_listened": 104.8
+      "n_plays": 33,
+      "minutes_listened": 112.8
     },
     {
       "hour": 19,
       "time_slot": "evening",
-      "n_plays": 32,
-      "minutes_listened": 94.0
+      "n_plays": 38,
+      "minutes_listened": 115.0
     },
     {
       "hour": 20,
       "time_slot": "evening",
-      "n_plays": 9,
-      "minutes_listened": 30.9
+      "n_plays": 22,
+      "minutes_listened": 69.4
     },
     {
       "hour": 21,
       "time_slot": "evening",
-      "n_plays": 12,
-      "minutes_listened": 41.2
+      "n_plays": 15,
+      "minutes_listened": 49.7
     },
     {
       "hour": 22,
@@ -107,68 +107,82 @@
       "n_discovery_plays": 60,
       "n_repeat_plays": 2,
       "minutes_listened": 200.72
+    },
+    {
+      "date": "2026-11-26",
+      "n_plays": 47,
+      "n_discovery_plays": 36,
+      "n_repeat_plays": 11,
+      "minutes_listened": 148.27
+    },
+    {
+      "date": "2026-11-27",
+      "n_plays": 8,
+      "n_discovery_plays": 7,
+      "n_repeat_plays": 1,
+      "minutes_listened": 25.51
     }
   ],
   "top_artists": [
     {
       "rank": 1,
-      "artist_name": "Lucho RK",
-      "n_plays": 21,
-      "minutes_listened": 61.34
+      "artist_name": "Quevedo",
+      "n_plays": 27,
+      "minutes_listened": 88.43
     },
     {
       "rank": 2,
-      "artist_name": "Quevedo",
-      "n_plays": 11,
-      "minutes_listened": 35.73
+      "artist_name": "Lucho RK",
+      "n_plays": 22,
+      "minutes_listened": 63.44
     },
     {
       "rank": 3,
       "artist_name": "Lola Indigo",
-      "n_plays": 11,
-      "minutes_listened": 35.24
+      "n_plays": 16,
+      "minutes_listened": 50.06
     },
     {
       "rank": 4,
       "artist_name": "Alejandro Sanz",
-      "n_plays": 6,
-      "minutes_listened": 31.97
+      "n_plays": 7,
+      "minutes_listened": 37.92
     },
     {
       "rank": 5,
-      "artist_name": "Ana Mena",
-      "n_plays": 4,
-      "minutes_listened": 13.22
+      "artist_name": "Dani Fernández",
+      "n_plays": 5,
+      "minutes_listened": 18.95
     },
     {
       "rank": 6,
+      "artist_name": "Chanel",
+      "n_plays": 6,
+      "minutes_listened": 16.43
+    },
+    {
+      "rank": 7,
+      "artist_name": "Ana Mena",
+      "n_plays": 5,
+      "minutes_listened": 16.26
+    },
+    {
+      "rank": 8,
+      "artist_name": "Dua Lipa",
+      "n_plays": 4,
+      "minutes_listened": 12.63
+    },
+    {
+      "rank": 9,
       "artist_name": "NATHY PELUSO",
       "n_plays": 4,
       "minutes_listened": 12.39
     },
     {
-      "rank": 7,
+      "rank": 10,
       "artist_name": "Jay Wheeler",
       "n_plays": 3,
       "minutes_listened": 11.93
-    },
-    {
-      "rank": 8,
-      "artist_name": "Dani Fernández",
-      "n_plays": 3,
-      "minutes_listened": 11.6
-    },
-    {
-      "rank": 9,
-      "artist_name": "Chanel",
-      "n_plays": 4,
-      "minutes_listened": 10.82
-    },
-    {
-      "rank": 10,
-      "artist_name": "Shakira",
-      "n_plays": 3,
-      "minutes_listened": 10.68
     }
   ]
 }

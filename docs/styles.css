@@ -1,43 +1,43 @@
+/* ==========================================================
+   Spotify Listening Lakehouse - tema Cyberpunk / HUD
+   Mismos nombres de variables CSS que la versión anterior,
+   para que app.js siga leyendo los colores sin cambios.
+   ========================================================== */
+
 :root {
-  --bg: #FAF9F6;
-  --surface: #FFFFFF;
-  --surface-subtle: #F3F2EE;
-  --ink: #111827;
-  --mute: #57534E;
-  --line: rgba(17, 24, 39, 0.08);
-  --line-strong: rgba(17, 24, 39, 0.16);
-  --accent: #0F766E;
-  --accent-soft: rgba(15, 118, 110, 0.09);
+  color-scheme: dark;
 
-  --night: #374151;
-  --morning: #C27838;
-  --afternoon: #0F766E;
-  --evening: #475569;
-  --repeat: #D6D3D1;
+  /* Base */
+  --bg: #030712;
+  --surface: #0a0f1d;
+  --surface-subtle: #0f172a;
+  --ink: #f8fafc;
+  --mute: #94a3b8;
+  --line: rgba(0, 240, 255, 0.14);
+  --line-strong: rgba(0, 240, 255, 0.45);
+  --accent: #00f0ff;
+  --accent-soft: rgba(0, 240, 255, 0.1);
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Series de los gráficos (mismos nombres que antes) */
+  --night: #8b5cf6;      /* púrpura */
+  --morning: #f43f5e;    /* rosa neón */
+  --afternoon: #00f0ff;  /* cian */
+  --evening: #10b981;    /* esmeralda */
+  --repeat: #334155;     /* gris azulado, "canciones repetidas" */
+
+  /* Extras del tema */
+  --cyan: #00f0ff;
+  --emerald: #10b981;
+  --purple: #8b5cf6;
+  --pink: #f43f5e;
+  --glass: rgba(10, 15, 29, 0.75);
+  --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.4);
+  --glow-emerald: 0 0 20px rgba(16, 185, 129, 0.4);
+
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Orbitron', 'JetBrains Mono', sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0B0F17;
-    --surface: #131A26;
-    --surface-subtle: #1A2333;
-    --ink: #F3F4F6;
-    --mute: #9CA3AF;
-    --line: rgba(243, 244, 246, 0.08);
-    --line-strong: rgba(243, 244, 246, 0.16);
-    --accent: #14B8A6;
-    --accent-soft: rgba(20, 184, 166, 0.12);
-
-    --night: #64748B;
-    --morning: #D99B52;
-    --afternoon: #14B8A6;
-    --evening: #94A3B8;
-    --repeat: #273244;
-  }
 }
 
 *,
@@ -46,14 +46,59 @@
   box-sizing: border-box;
 }
 
+html {
+  background-color: var(--bg);
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   background-color: var(--bg);
+  /* Rejilla cyber */
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.6;
+  overflow-x: hidden;
+  counter-reset: sec;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Overlay de scanlines (no requiere tocar el HTML) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 6px 100%;
+}
+
+::selection {
+  background: var(--cyan);
+  color: #000;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: #00f0ff;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
 }
 
 main {
@@ -62,21 +107,24 @@ main {
   padding: 64px 24px 88px;
 }
 
+/* ---------- Cabecera ---------- */
 h1 {
-  font-size: clamp(2.25rem, 5vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.6vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   margin: 0 0 16px;
-  color: var(--ink);
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.5);
 }
 
 .sub {
   color: var(--mute);
-  font-size: 1.05rem;
-  font-weight: 400;
+  font-size: 0.95rem;
   margin: 0 0 48px;
-  max-width: 64ch;
+  max-width: 68ch;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -90,40 +138,83 @@ h1 {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--accent);
+  color: var(--cyan);
   background-color: var(--accent-soft);
-  border: 1px solid rgba(15, 118, 110, 0.22);
-  border-radius: 6px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 4px;
 }
 
 #stamp:empty {
   display: none;
 }
 
+/* ---------- Paneles de cristal ---------- */
 main > section:not(.stats),
 .two > section {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  position: relative;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 12px;
   padding: 28px 32px;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), background-color 0.3s var(--ease);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 main > section:not(.stats):hover,
 .two > section:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
 }
 
+/* Esquinas decorativas tipo HUD */
+main > section:not(.stats)::before,
+.two > section::before,
+main > section:not(.stats)::after,
+.two > section::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+main > section:not(.stats)::before,
+.two > section::before {
+  top: -2px;
+  left: -2px;
+  border-top: 2px solid var(--cyan);
+  border-left: 2px solid var(--cyan);
+  border-top-left-radius: 12px;
+}
+
+main > section:not(.stats)::after,
+.two > section::after {
+  bottom: -2px;
+  right: -2px;
+  border-bottom: 2px solid var(--cyan);
+  border-right: 2px solid var(--cyan);
+  border-bottom-right-radius: 12px;
+}
+
+/* Títulos de sección: "// 01. TÍTULO" */
 h2 {
-  font-size: 1rem;
+  counter-increment: sec;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 24px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+h2::before {
+  content: "// " counter(sec, decimal-leading-zero) ". ";
+  color: var(--cyan);
 }
 
 .box {
@@ -136,6 +227,7 @@ h2 {
   height: 300px;
 }
 
+/* ---------- Leyenda ---------- */
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -144,7 +236,7 @@ h2 {
   padding-top: 18px;
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--mute);
 }
 
@@ -152,16 +244,17 @@ h2 {
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
-  background-color: var(--surface-subtle);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  text-transform: capitalize;
+  background-color: var(--surface);
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .legend span:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
 
 .legend i {
@@ -171,8 +264,10 @@ h2 {
   border-radius: 2px;
   margin-right: 8px;
   flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
 }
 
+/* ---------- Tarjetas de estadísticas ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -181,42 +276,52 @@ h2 {
 }
 
 .stats > div {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 12px;
   padding: 24px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .stats > div:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: rgba(0, 240, 255, 0.6);
+  box-shadow: var(--glow-cyan);
 }
 
 .stats b {
   display: block;
-  font-family: var(--font-mono);
-  font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
   color: var(--ink);
   margin-bottom: 8px;
   font-variant-numeric: tabular-nums;
 }
 
 .stats > div:first-child b {
-  color: var(--accent);
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+.stats > div:nth-child(2n) b {
+  color: var(--emerald);
 }
 
 .stats span {
   color: var(--mute);
-  font-size: 0.875rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .two {
@@ -225,52 +330,59 @@ h2 {
   gap: 28px;
 }
 
+/* ---------- Pie ---------- */
 footer {
   margin-top: 56px;
   padding-top: 24px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(0, 240, 255, 0.3);
   color: var(--mute);
-  font-size: 0.85rem;
-  line-height: 1.65;
-  max-width: 74ch;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  max-width: 78ch;
 }
 
+footer::before {
+  content: "// NOTA";
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--emerald);
+}
+
+/* ---------- Errores ---------- */
 .err {
-  background-color: rgba(185, 28, 28, 0.06);
-  border: 1px solid rgba(185, 28, 28, 0.25);
-  color: #991B1B;
+  background-color: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fda4af;
   padding: 16px 20px;
-  border-radius: 12px;
+  border-radius: 8px;
   margin-bottom: 32px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .err code {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   padding: 2px 6px;
-  background-color: rgba(185, 28, 28, 0.08);
+  background-color: rgba(244, 63, 94, 0.15);
   border-radius: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .err {
-    background-color: rgba(248, 113, 113, 0.08);
-    border-color: rgba(248, 113, 113, 0.24);
-    color: #FCA5A5;
-  }
-
-  .err code {
-    background-color: rgba(248, 113, 113, 0.14);
-  }
-}
-
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--cyan);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
+/* ---------- Animación reutilizable ---------- */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ---------- Responsive ---------- */
 @media (max-width: 820px) {
   main {
     padding: 40px 18px 64px;
@@ -301,5 +413,12 @@ footer {
 
   .box.short {
     height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }
