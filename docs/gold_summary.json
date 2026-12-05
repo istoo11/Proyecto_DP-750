@@ -1,12 +1,18 @@
 {
-  "generated_at": "2026-11-27T08:44:51.094681+00:00",
+  "generated_at": "2026-12-05T11:43:11.021848+00:00",
   "kpis": {
-    "total_plays": 205,
-    "total_minutes": 665.3,
-    "distinct_artists": 87,
-    "discovery_rate": 0.8927
+    "total_plays": 261,
+    "total_minutes": 849.6,
+    "distinct_artists": 105,
+    "discovery_rate": 0.8467
   },
   "by_hour": [
+    {
+      "hour": 0,
+      "time_slot": "night",
+      "n_plays": 3,
+      "minutes_listened": 7.1
+    },
     {
       "hour": 7,
       "time_slot": "morning",
@@ -32,6 +38,12 @@
       "minutes_listened": 3.3
     },
     {
+      "hour": 12,
+      "time_slot": "afternoon",
+      "n_plays": 11,
+      "minutes_listened": 35.1
+    },
+    {
       "hour": 15,
       "time_slot": "afternoon",
       "n_plays": 5,
@@ -46,32 +58,32 @@
     {
       "hour": 17,
       "time_slot": "afternoon",
-      "n_plays": 14,
-      "minutes_listened": 49.0
+      "n_plays": 25,
+      "minutes_listened": 86.9
     },
     {
       "hour": 18,
       "time_slot": "evening",
-      "n_plays": 33,
-      "minutes_listened": 112.8
+      "n_plays": 46,
+      "minutes_listened": 156.4
     },
     {
       "hour": 19,
       "time_slot": "evening",
-      "n_plays": 38,
-      "minutes_listened": 115.0
+      "n_plays": 46,
+      "minutes_listened": 144.6
     },
     {
       "hour": 20,
       "time_slot": "evening",
-      "n_plays": 22,
-      "minutes_listened": 69.4
+      "n_plays": 28,
+      "minutes_listened": 88.6
     },
     {
       "hour": 21,
       "time_slot": "evening",
-      "n_plays": 15,
-      "minutes_listened": 49.7
+      "n_plays": 16,
+      "minutes_listened": 53.1
     },
     {
       "hour": 22,
@@ -82,8 +94,8 @@
     {
       "hour": 23,
       "time_slot": "evening",
-      "n_plays": 7,
-      "minutes_listened": 23.6
+      "n_plays": 10,
+      "minutes_listened": 32.0
     }
   ],
   "daily": [
@@ -121,26 +133,40 @@
       "n_discovery_plays": 7,
       "n_repeat_plays": 1,
       "minutes_listened": 25.51
+    },
+    {
+      "date": "2026-12-04",
+      "n_plays": 42,
+      "n_discovery_plays": 32,
+      "n_repeat_plays": 10,
+      "minutes_listened": 142.1
+    },
+    {
+      "date": "2026-12-05",
+      "n_plays": 14,
+      "n_discovery_plays": 6,
+      "n_repeat_plays": 8,
+      "minutes_listened": 42.22
     }
   ],
   "top_artists": [
     {
       "rank": 1,
       "artist_name": "Quevedo",
-      "n_plays": 27,
-      "minutes_listened": 88.43
+      "n_plays": 30,
+      "minutes_listened": 99.69
     },
     {
       "rank": 2,
       "artist_name": "Lucho RK",
-      "n_plays": 22,
-      "minutes_listened": 63.44
+      "n_plays": 30,
+      "minutes_listened": 84.89
     },
     {
       "rank": 3,
       "artist_name": "Lola Indigo",
-      "n_plays": 16,
-      "minutes_listened": 50.06
+      "n_plays": 17,
+      "minutes_listened": 52.83
     },
     {
       "rank": 4,
@@ -150,39 +176,39 @@
     },
     {
       "rank": 5,
+      "artist_name": "Clarent",
+      "n_plays": 7,
+      "minutes_listened": 24.08
+    },
+    {
+      "rank": 6,
+      "artist_name": "Ana Mena",
+      "n_plays": 7,
+      "minutes_listened": 23.75
+    },
+    {
+      "rank": 7,
+      "artist_name": "Jay Wheeler",
+      "n_plays": 5,
+      "minutes_listened": 19.97
+    },
+    {
+      "rank": 8,
       "artist_name": "Dani Fernández",
       "n_plays": 5,
       "minutes_listened": 18.95
     },
     {
-      "rank": 6,
+      "rank": 9,
       "artist_name": "Chanel",
       "n_plays": 6,
       "minutes_listened": 16.43
     },
     {
-      "rank": 7,
-      "artist_name": "Ana Mena",
-      "n_plays": 5,
-      "minutes_listened": 16.26
-    },
-    {
-      "rank": 8,
-      "artist_name": "Dua Lipa",
-      "n_plays": 4,
-      "minutes_listened": 12.63
-    },
-    {
-      "rank": 9,
-      "artist_name": "NATHY PELUSO",
-      "n_plays": 4,
-      "minutes_listened": 12.39
-    },
-    {
       "rank": 10,
-      "artist_name": "Jay Wheeler",
-      "n_plays": 3,
-      "minutes_listened": 11.93
+      "artist_name": "Mora",
+      "n_plays": 4,
+      "minutes_listened": 14.14
     }
   ]
 }
